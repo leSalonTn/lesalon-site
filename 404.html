@@ -36,11 +36,31 @@ footer a{color:var(--sec)}
 <body>
 <div class="wrap">
 <header><a class="brand" href="/"><img src="/assets/logo.png" alt="" width="40" height="40">leSalon</a></header>
-<main>
+<main id="main">
 <h1>Page not found</h1>
 <p>We could not find that page. <a href="/">Go to the home page</a>.</p>
 </main>
-<footer><a href="/">Home</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a><br>&copy; 2026 leSalon</footer>
+<footer><a href="/">Home</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/delete-account/">Delete account</a><br>&copy; 2026 leSalon</footer>
 </div>
+<script>
+// Salon links (https://le-salon.tech/s/494605) open the app when it is installed.
+// Without the app, GitHub Pages serves this page: show the salon code instead.
+(function () {
+  var m = location.pathname.match(/^\/s\/(\d{6})\/?$/);
+  if (!m) return;
+  var code = m[1], pretty = code.slice(0, 3) + ' ' + code.slice(3);
+  var fr = (navigator.language || '').slice(0, 2) === 'fr', ar = (navigator.language || '').slice(0, 2) === 'ar';
+  var t = ar ? { title: 'صالون على leSalon', code: 'رمز الصالون', open: 'فتح في التطبيق', hint: 'إذا كان التطبيق مثبتًا، اضغط على الزر. وإلا ابحث عن هذا الرمز في التطبيق.' }
+        : fr ? { title: 'Un salon sur leSalon', code: 'Code du salon', open: 'Ouvrir dans l’app', hint: 'Si l’app est installée, touchez le bouton. Sinon, cherchez ce code dans l’app leSalon.' }
+             : { title: 'A salon on leSalon', code: 'Salon code', open: 'Open in the app', hint: 'If the app is installed, tap the button. Otherwise, search this code in the leSalon app.' };
+  document.title = t.title + ' - leSalon';
+  if (ar) { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+  document.getElementById('main').innerHTML =
+    '<h1>' + t.title + '</h1>' +
+    '<ul class="points"><li><b>' + t.code + '</b><span style="font:700 34px/1.2 Alexandria,sans-serif;letter-spacing:.12em" dir="ltr">' + pretty + '</span></li></ul>' +
+    '<p><a href="lesalon://s/' + code + '" style="display:inline-block;background:var(--teal);color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:600">' + t.open + '</a></p>' +
+    '<p class="sec">' + t.hint + '</p>';
+})();
+</script>
 </body>
 </html>

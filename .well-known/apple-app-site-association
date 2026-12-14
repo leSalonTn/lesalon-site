@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["F6WV3HL38R.com.barberhajem"],
+        "components": [{ "/": "/s/*", "comment": "Salon links, e.g. /s/494605" }]
+      }
+    ]
+  }
+}

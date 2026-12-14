@@ -50,16 +50,29 @@ footer a{color:var(--sec)}
   if (!m) return;
   var code = m[1], pretty = code.slice(0, 3) + ' ' + code.slice(3);
   var fr = (navigator.language || '').slice(0, 2) === 'fr', ar = (navigator.language || '').slice(0, 2) === 'ar';
-  var t = ar ? { title: 'صالون على leSalon', code: 'رمز الصالون', open: 'فتح في التطبيق', hint: 'إذا كان التطبيق مثبتًا، اضغط على الزر. وإلا ابحث عن هذا الرمز في التطبيق.' }
-        : fr ? { title: 'Un salon sur leSalon', code: 'Code du salon', open: 'Ouvrir dans l’app', hint: 'Si l’app est installée, touchez le bouton. Sinon, cherchez ce code dans l’app leSalon.' }
-             : { title: 'A salon on leSalon', code: 'Salon code', open: 'Open in the app', hint: 'If the app is installed, tap the button. Otherwise, search this code in the leSalon app.' };
+  var t = ar ? { title: 'صالون على leSalon', code: 'رمز الصالون', open: 'فتح في التطبيق', hint: 'إذا كان التطبيق مثبتًا، اضغط على الزر. بعد تثبيته، اضغط على الرابط مرة أخرى أو ابحث عن هذا الرمز.' }
+        : fr ? { title: 'Un salon sur leSalon', code: 'Code du salon', open: 'Ouvrir dans l’app', hint: 'Si l’app est installée, touchez le bouton. Après l’installation, touchez à nouveau le lien ou cherchez ce code.' }
+             : { title: 'A salon on leSalon', code: 'Salon code', open: 'Open in the app', hint: 'If the app is installed, tap the button. After installing it, tap the link again or search this code.' };
   document.title = t.title + ' - leSalon';
   if (ar) { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
   document.getElementById('main').innerHTML =
     '<h1>' + t.title + '</h1>' +
     '<ul class="points"><li><b>' + t.code + '</b><span style="font:700 34px/1.2 Alexandria,sans-serif;letter-spacing:.12em" dir="ltr">' + pretty + '</span></li></ul>' +
     '<p><a href="lesalon://s/' + code + '" style="display:inline-block;background:var(--teal);color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:600">' + t.open + '</a></p>' +
-    '<p class="sec">' + t.hint + '</p>';
+    '<p class="sec">' + t.hint + '</p>' + store();
+  // Store button for this phone. Until v2 is published, it says "coming soon" (the current listings are the old app).
+  // To go live: set the two URLs below.
+  function store() {
+    var ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document), android = /Android/.test(ua);
+    var APP_STORE = '', PLAY = '';
+    var soon = ar ? 'قريبًا' : fr ? 'Bientôt disponible' : 'Coming soon';
+    function btn(name, url) {
+      return url ? '<a href="' + url + '" style="display:inline-block;border:2px solid var(--teal);color:var(--teal);padding:10px 20px;border-radius:12px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">' + name + '</a>'
+                 : '<span style="display:inline-block;border:2px dashed var(--sec);color:var(--sec);padding:10px 20px;border-radius:12px;font-weight:600;margin:4px 8px 4px 0">' + name + ' · ' + soon + '</span>';
+    }
+    var list = ios ? [btn('App Store', APP_STORE)] : android ? [btn('Google Play', PLAY)] : [btn('App Store', APP_STORE), btn('Google Play', PLAY)];
+    return '<p>' + list.join('') + '</p>';
+  }
 })();
 </script>
 </body>
